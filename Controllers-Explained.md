@@ -2,8 +2,10 @@ For a seasoned programmer, a **Controller** can generally be thought of as an ob
 
 # Controller Template
 
+The controller template is available in /v2.0_usercode/ctrl.ks. Copy and paste the content of the template into a new controller file. This file contains the controller code. All controller functions should use the controller name followed by underscore followed by the function name. As the controller template uses "CTRL" as its name, you can use your text editor (I use Notepad++) to replace "CTRL" with the name of your controller.
+
 ```
-// controllerbase.ks
+// ctrl.ks
 
 Include("controller").
 
