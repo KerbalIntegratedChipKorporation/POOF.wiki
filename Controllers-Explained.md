@@ -2,7 +2,7 @@ For a seasoned programmer, a **Controller** can generally be thought of as an ob
 
 # Controller Template
 
-The controller template is available in /v2.0_usercode/ctrl.ks. Copy and paste the content of the template into a new controller file. This file contains the controller code. All controller functions should use the controller name followed by underscore followed by the function name. As the controller template uses "CTRL" as its name, you can use your text editor (I use Notepad++) to replace "CTRL" with the name of your controller.
+The controller template is available in [usercode/ctrl.ks](../../blob/master/usercode/ctrl.ks). Copy and paste the content of the template into a new controller file. This file contains the controller code. All controller functions should use the controller name followed by underscore followed by the function name. As the controller template uses "CTRL" as its name, you can use your text editor (I use Notepad++) to replace "CTRL" with the name of your controller.
 
 ```
 // ctrl.ks
@@ -14,7 +14,7 @@ function CTRL_New
 	// Add parameters here
 	// parameter x.
 	
-	local this is NewController("CTRL", CTRL_setup@, CTRL_loop@, CTRL_Err@).
+	local this is NewController("CTRL", CTRL_setup@, CTRL_loop@, CTRL_Err@, CTRL_GetData@).
 	
 	// Add arguments to the controller
 	// this:add("x", x).
@@ -67,4 +67,19 @@ function CTRL_Err
 	
 	return 0.
 }
+
+// This function is intended to return telemetry data.
+function CTRL_GetData
+{
+	parameter this.
+	
+	local data is lexicon().
+	
+	// Add your data points here
+	// data:add("key", value).
+	
+	return data.
+}
 ```
+# Under The Hood
+A Controller is implemented as a (lexicon)[http://ksp-kos.github.io/KOS_DOC/structures/collections/lexicon.html] with a variety of predefined attributes, functions, and fields.
