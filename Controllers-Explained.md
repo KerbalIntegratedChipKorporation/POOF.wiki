@@ -110,3 +110,52 @@ All controller functions with the exception of `CTRL_New()` require that the fir
 | err | CTRL this, scalar errorCode, controller caller | scalar | Called when a controller raises an error. Returns an integer indicating the error code. `0` is no error. |
 | getdata | CTRL this | lexicon | Called by `telemetry` when gathering data to transmit. Any telemetry data you want to send should be arranged here. If you return an empty lexicon, that is fine. |
 | call | CTRL this, string funcName. | scalar | Allows a safe way to call controller functions. If an error occurs in that function, `err` will be called. Returns an integer indicating the error code specific to the call function. `0` is no error, `2` indicates that the function does not exist, and `3` indicates that `funcName` is not actually a function. |
+
+## The Controller Object Lifecycle
+
+Before you can create a controller object, you must import the core components and include `exec`.
+```
+// Import the poof loader and run it. We're renaming it in the process.
+copypath("0:/poof/bin/poof.ksm", "1:/stdlib_ldr.ksm").
+runpathonce("1:/stdlib_ldr.ksm").
+
+// Import the core namespace.
+stdlib_GetLibrary("core").
+
+// Include the executive program.
+Include("exec").
+```
+From here, you can create an `exec` object that will run your controller.
+
+```
+// Create exec
+local exec is Exec_New().
+```
+
+`exec` is a controller like any other. However, you will use exec to control the execution of your other controllers.
+
+From here, you can create your controller object and add it to exec. This is where things get interesting.
+
+```
+// Create controller
+local ctrl is CTRL_New().
+
+// Add to exec
+// Remember, controllers like exec are lexicons. To call a function inside it, 
+// you have to reference its key in square brackets.
+// StartController() takes the exec in question, the name of the controller, and the controller.
+exec["StartController"](exec, "ctrl", ctrl).
+```
+When you call `CTRL_New()`, the controller calls NewController(), which creates a lexicon with the core functions and fields. When you call `StartController()`, `exec` adds the controller to its internal controller list, then adds itself to the controller as a field. Then, `exec` enables the controller for execution and calls the controller's `setup()` routine.
+
+Now you have to create the core loop.
+
+```
+// Core loop
+until false
+{
+    exec["loop"](exec).
+}
+```
+
+During each call of `exec["loop"]()`, the controllers inside get their own `loop()` functions called. The only time this does not happen is if A. the controller is disabled, or B. the controller is null. In the latter case, the controller is removed from the `exec` by the garbage collector.
