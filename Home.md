@@ -5,3 +5,9 @@ Everything you need to know about using POOF should hopefully be here (eventuall
 # Getting Started
 [What Are Controllers](Controllers)  
 [Executive Program (exec)](exec)  
+
+# Compilation Instructions
+To compile the software from a kOS terminal:
+```
+cd("0:/poof"). runpath("build").
+```
