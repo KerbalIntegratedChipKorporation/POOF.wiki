@@ -85,7 +85,7 @@ function CTRL_GetData
 
 _**From here on out, a generic controller of any name will be referred to as `CTRL`, and any members within it will be referenced accordingly. In your head, you can replace "CTRL" with whatever the name of your controller is.**_
 
-A Controller is implemented as a [lexicon](http://ksp-kos.github.io/KOS_DOC/structures/collections/lexicon.html) with a variety of predefined attributes, functions, and fields. When a lexicon is empty, POOF considers it to be `NULL`. Null controllers are, by default, marked for removal from their host executive program.
+A Controller is implemented as a [lexicon](http://ksp-kos.github.io/KOS_DOC/structures/collections/lexicon.html) with a variety of predefined attributes, functions, and fields. When a lexicon is empty, POOF considers it to be a `NULL` controller. Null controllers are, by default, marked for removal from their host executive program.
 
 When a new controller is created using `CTRL_New()`, it calls the `NewController()` function in [core/controller.ks](../../blob/master/core/controller.ks). This function builds a basic controller lexicon and returns it, allowing the controller's function to add additional fields and functions to it.
 
