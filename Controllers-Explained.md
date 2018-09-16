@@ -1,5 +1,7 @@
 For a seasoned programmer, a **Controller** can generally be thought of as an object, or more accurately, a pseudo-object. A pseudo-object, in this case, is an object that contains all of its own state variables, but from a programmer's standpoint, does not contain its own code. At the moment, controllers do not support inheritance.
 
+The `loop` function of a controller is executed repeatedly by an `exec` controller, or an executive program. `exec` is a special controller that hosts other controllers, and handles all of the necessary controller operations, including garbage collection.
+
 # Controller Template
 
 The controller template is available in [usercode/ctrl.ks](../../blob/master/usercode/ctrl.ks). Copy and paste the content of the template into a new controller file. This file contains the controller code. All controller functions should use the controller name followed by underscore followed by the function name. As the controller template uses "CTRL" as its name, you can use your text editor (I use Notepad++) to replace "CTRL" with the name of your controller.
