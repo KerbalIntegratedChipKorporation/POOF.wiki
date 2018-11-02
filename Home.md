@@ -4,6 +4,7 @@ Everything you need to know about using POOF should hopefully be here (eventuall
 
 # Getting Started
 [Controllers Explained](Controllers-Explained)  
+[Finite State Machines Explained)(FSM-Explained)
 [Executive Program (exec)](exec)  
 
 # Compilation Instructions
